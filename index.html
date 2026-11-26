@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>かけざん かいだん</title>
+<title>かけざんが好きになる魔法</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -36,12 +36,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 .top{background:var(--hb);color:#fff}
 .hrow{display:flex;align-items:center;gap:14px}
 .logo{width:58px;height:58px;flex:none}
-h1{font-size:clamp(30px,7.5vw,44px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(24px,7.4vw,44px);line-height:1.15;margin:0;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(22px,5.5vw,30px);line-height:1.1;margin:0;font-weight:800}
 h3{font-size:19px;margin:0}
 .top p{margin:4px 0 0;opacity:.92}
 .pill{flex:none;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:0 16px;min-height:44px;font-size:14px;font-weight:800}
-.snd{margin-left:auto}
+.snd{margin-left:auto;width:44px;padding:0;display:flex;align-items:center;justify-content:center}
+h1 rt{font-size:.38em;font-weight:800;opacity:.9}
 .card3d{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:20px}
 .who{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:66px;margin-bottom:16px;text-align:left}
 .av{flex:none;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
@@ -180,8 +181,8 @@ h3{font-size:19px;margin:0}
 <main id="home">
 <header class="top band"><div class="wrap hrow">
 <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="28" fill="#d69e00"/><circle cx="32" cy="31" r="28" fill="#ffd23f"/><path d="M21 20l22 22M43 20L21 42" stroke="#14213d" stroke-width="7" stroke-linecap="round"/><path d="M14 22a20 20 0 0 1 10-9" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".75"/></svg>
-<div><h1>かけざん かいだん</h1><p>レベルを えらんで チャレンジ！</p></div>
-<button id="snd" class="pill snd" aria-pressed="true">おと オン</button>
+<div><h1>かけざんが<wbr><ruby>好<rt>す</rt></ruby>きになる<ruby>魔法<rt>まほう</rt></ruby></h1><p>レベルを えらんで チャレンジ！</p></div>
+<button id="snd" class="pill snd" aria-pressed="true" aria-label="おと オン"></button>
 </div></header>
 <section class="band"><div class="wrap">
 <button id="whoBtn" class="who card3d"><span id="whoAv"></span><span class="whot"><small>いま やる ひと</small><b id="whoName"></b></span><i>かえる</i></button>
@@ -321,6 +322,7 @@ const LV=[
 {id:4,name:'2けた × 1けた',desc:'れい　34 × 6',n:10,ta:90},
 {id:5,name:'2けた × 2けた',desc:'れい　27 × 43（かみを つかってもOK）',n:5,ta:180},
 {id:6,name:'くく よみだけ',desc:'すうじを かくして、よみかただけで でるよ',dan:true,yomi:true,n:9,ta:60}];
+const SPK_ON='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',SPK_OFF='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 const PRAISE=['せいかい！','やったね！','すごい！','そのちょうし！','ばっちり！'];
 const RANK={bronze:1,silver:2,gold:3};
 const MC={gold:['#ffd23f','#d69e00','きん'],silver:['#e6eaf2','#9aa6bd','ぎん'],bronze:['#f2a46a','#b8642a','どう']};
@@ -386,7 +388,7 @@ function renderHome(){const p=P();
  const w=weakKeys(p).length,s=streakDays(p);
  $('mapS').textContent=Object.keys(p.facts).length?(w?`にがて ${w}こ`:'にがて なし！'):'まだ いろなし';
  $('calS').textContent=s?`${s}にち れんぞく！`:'きょうも やろう';
- $('snd').textContent=D.sound?'おと オン':'おと オフ';$('snd').setAttribute('aria-pressed',D.sound);
+ $('snd').innerHTML=D.sound?SPK_ON:SPK_OFF;$('snd').setAttribute('aria-label',D.sound?'おと オン':'おと オフ');$('snd').setAttribute('aria-pressed',D.sound);
  const r=$('reset');delete r.dataset.sure;r.textContent=`${p.name}の きろくを けす`}
 
 function renderPlayers(){const cur=P();
